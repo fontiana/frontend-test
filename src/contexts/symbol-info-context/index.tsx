@@ -50,6 +50,14 @@ export function SymbolInfoProvider({children}: {children: React.ReactElement}) {
     setCurrentList(createdList);
     setSimbolsData([]);
     setSelectValue(listName);
+    const listSymbolData = createdList.map((symbol) => ({
+      symbol: symbol,
+      lastPrice: "0",
+      bidPrice: "0",
+      askPrice: "0",
+      priceChange: "0"
+    }));
+    setSimbolsData(listSymbolData)
   }
 
   function handleRemoveSymbol(symbol:string) {
