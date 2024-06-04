@@ -1,4 +1,4 @@
-import { getCoreRowModel, useReactTable, flexRender } from "@tanstack/react-table";
+import { getCoreRowModel, useReactTable, flexRender, ColumnDef } from "@tanstack/react-table";
 import {
   Table,
   TableBody,
@@ -7,26 +7,69 @@ import {
   TableHeader,
   TableRow
 } from "../ui/table";
-import { columns } from "./columns";
 import { Button } from "../ui/button";
-import { CirclePlus } from "lucide-react";
+import { CirclePlus, Save } from "lucide-react";
+import { useSymbolInfoContext } from "../../contexts/symbol-info-context";
+
+type SymbolInfo = {
+  symbol: string;
+  lastPrice: string;
+  bidPrice: string;
+  askPrice: string;
+  priceChange: string;
+}
+
+const tableColumns: ColumnDef<SymbolInfo>[] = [
+  {
+    accessorKey: "symbol",
+    header: "Symbol"
+  },
+  {
+    accessorKey: "lastPrice",
+    header: "Last Price"
+  },
+  {
+    accessorKey: "bidPrice",
+    header: "Bid Price"
+  },
+  {
+    accessorKey: "askPrice",
+    header: "Ask Price"
+  },
+  {
+    accessorKey: "priceChange",
+    header: "Price Change"
+  },
+]
 
 export function TableData() {
+  const {symbolsData, handleCreatedLists, selectValue, handleSaveEdit} = useSymbolInfoContext()
 
   const table = useReactTable({
-    data: [],
-    columns: columns,
+    data: symbolsData,
+    columns: tableColumns,
     getCoreRowModel: getCoreRowModel()
   });
+  //console.log(symbolsData);
 
   return (
     <>
     <div className="space-y-4 min-[370px]:flex min-[370px]:justify-between min-[370px]:items-center">
       <h1 className="text-2xl font-bold">List of symbols</h1>
-      <Button className="w-full justify-center flex gap-2 min-[370px]:w-auto">
-        <CirclePlus /> 
-        New list
-      </Button>
+      {
+        selectValue ? (
+          <Button className="w-full justify-center flex gap-2 min-[370px]:w-auto" onClick={handleSaveEdit}>
+            <Save />
+            Save edit 
+          </Button>
+        ): (
+          <Button className="w-full justify-center flex gap-2 min-[370px]:w-auto" onClick={handleCreatedLists}>
+            <CirclePlus /> 
+            New list
+          </Button>
+        )
+      }
+      
     </div>
 
     <Table>
@@ -72,7 +115,7 @@ export function TableData() {
           ) : (
             <TableRow>
               <TableCell
-                colSpan={columns.length}
+                colSpan={tableColumns.length}
                 className="h-24 text-center"
               >
                 Sem nenhum dado
