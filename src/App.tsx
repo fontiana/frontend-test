@@ -1,5 +1,5 @@
-import { Filter } from "./components/filter"
-import { TableData } from "./components/table-data"
+import { Filter } from "./components/filter";
+import { TableData } from "./components/table-data";
 
 function App() {
   return (
@@ -14,4 +14,4 @@ function App() {
   )
 }
 
-export default App
+export default App;

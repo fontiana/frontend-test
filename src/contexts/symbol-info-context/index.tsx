@@ -1,20 +1,22 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react"
-import { CreatedLists, TSymbolInfoContext } from "./types"
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { CreatedLists, TSymbolInfoContext } from "./types";
+import { SymbolInfo } from "../../components/table-data";
+import { variables } from "../../constants/env-variables";
 
 const initialValue = {
   createdLists: {} as CreatedLists,
   currentList: [],
 }
 
-export const SymbolInfoContext = createContext<TSymbolInfoContext>({} as TSymbolInfoContext)
+export const SymbolInfoContext = createContext<TSymbolInfoContext>({} as TSymbolInfoContext);
 
 let numberList = 0;
 
 export function SymbolInfoProvider({children}: {children: React.ReactElement}) {
-  const [createdLists, setCreatedLists] = useState<CreatedLists>(initialValue.createdLists)
-  const [symbolsData, setSimbolsData] = useState<any[]>([])
-  const [currentList, setCurrentList] = useState<string[]>([])
-  const [selectValue, setSelectValue] = useState<string>("")
+  const [createdLists, setCreatedLists] = useState<CreatedLists>(initialValue.createdLists);
+  const [symbolsData, setSimbolsData] = useState<SymbolInfo[]>([]);
+  const [currentList, setCurrentList] = useState<string[]>([]);
+  const [selectValue, setSelectValue] = useState<string>("");
   
   const socketRef = useRef<WebSocket>();
 
@@ -27,8 +29,8 @@ export function SymbolInfoProvider({children}: {children: React.ReactElement}) {
     setCreatedLists((oldState) => {
       const newCreatedList = {
         [`list ${numberList}`]: currentList
-      }
-      return {...oldState, ...newCreatedList}
+      };
+      return {...oldState, ...newCreatedList};
     });
     setCurrentList([]);
     setSimbolsData([]);
@@ -36,9 +38,9 @@ export function SymbolInfoProvider({children}: {children: React.ReactElement}) {
 
   function handleSaveEdit() {
     setCreatedLists((oldState) => {
-      const crestedList = oldState
-      crestedList[selectValue] = currentList
-      return {...crestedList}
+      const crestedList = oldState;
+      crestedList[selectValue] = currentList;
+      return {...crestedList};
     });
     setCurrentList([]);
     setSimbolsData([]);
@@ -57,26 +59,26 @@ export function SymbolInfoProvider({children}: {children: React.ReactElement}) {
       askPrice: "0",
       priceChange: "0"
     }));
-    setSimbolsData(listSymbolData)
+    setSimbolsData(listSymbolData);
   }
 
   function handleRemoveSymbol(symbol:string) {
     setCurrentList((oldState) => {
-      const listSymbols = oldState
+      const listSymbols = oldState;
    
-      const newListSymbols = listSymbols.filter((item) => item !== symbol)
+      const newListSymbols = listSymbols.filter((item) => item !== symbol);
      
-      return [...newListSymbols]
-    })
+      return [...newListSymbols];
+    });
     setSimbolsData((oldState) => {
       return oldState.filter((item) => {
-        return item.symbol !== symbol
-      })
-    })
+        return item.symbol !== symbol;
+      });
+    });
   }
 
   function handleAddSymbol(symbol: string) {
-    setCurrentList((oldState) => [...oldState, symbol])
+    setCurrentList((oldState) => [...oldState, symbol]);
     setSimbolsData((oldState) => {
       return [...oldState, {
         symbol: symbol,
@@ -84,25 +86,25 @@ export function SymbolInfoProvider({children}: {children: React.ReactElement}) {
         bidPrice: "0",
         askPrice: "0",
         priceChange: "0"
-      }]
-    })
+      }];
+    });
   }
 
   useEffect(() => {
     if (socketRef.current) {
-      socketRef.current.close()
+      socketRef.current.close();
     }
 
     if(currentList.length) {
       const streams = currentList.map((item) => {
         return `${item.toLowerCase()}@ticker`
-      }).join("/")
-      console.log(streams)
-      const ws = new WebSocket(`wss://data-stream.binance.com/stream?streams=${streams}`)
-      socketRef.current = ws
+      }).join("/");
+
+      const ws = new WebSocket(`${variables.binance_websocket_url}/stream?streams=${streams}`);
+      socketRef.current = ws;
       
       ws.onmessage = (event) => {
-        const res = JSON.parse(event.data).data
+        const res = JSON.parse(event.data).data;
         const newSymbol = {
           symbol: res.s,
           lastPrice: res.c,
@@ -112,25 +114,25 @@ export function SymbolInfoProvider({children}: {children: React.ReactElement}) {
         }
   
         setSimbolsData((prevList) => {
-          const symBolList = prevList
-          const indexSymbolList = symBolList?.findIndex((item) => item.symbol === res.s) as number
+          const symBolList = prevList;
+          const indexSymbolList = symBolList.findIndex((item) => item.symbol === res.s) as number;
           if(indexSymbolList >= 0) {
-            symBolList[indexSymbolList] = newSymbol
-            return [...symBolList]
+            symBolList[indexSymbolList] = newSymbol;
+            return [...symBolList];
           }else{
-            return [...symBolList, newSymbol]
+            return [...symBolList, newSymbol];
           }
-        })
+        });
       }
 
       ws.onclose = () => {}
       
       return () => {
-        ws.close()
+        ws.close();
       }
     }
 
-  }, [currentList])
+  }, [currentList]);
 
   return (
     <SymbolInfoContext.Provider
@@ -149,9 +151,9 @@ export function SymbolInfoProvider({children}: {children: React.ReactElement}) {
     >
       {children}
     </SymbolInfoContext.Provider>
-  )
+  );
 }
 
 export function useSymbolInfoContext() {
-  return useContext(SymbolInfoContext)
+  return useContext(SymbolInfoContext);
 }

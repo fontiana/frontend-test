@@ -9,31 +9,31 @@ export function useListSymbols() {
   const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
-    setIsLoading(true)
+    setIsLoading(true);
     symbolService.getAll()
       .then((res) => {
-        const listSymbol = res.symbols.map((itemSymbol) => itemSymbol.symbol)
+        const listSymbol = res.symbols.map((itemSymbol) => itemSymbol.symbol);
         setListSymbols(listSymbol);
         listAllSymbol = listSymbol;
         setIsLoading(false);
       })
       .catch((err) => {
-        setError(err)
+        setError(err);
         setIsLoading(false);
       })
   }, []);
 
   function handleFilterSymbol(symbol: string) {
     if(!symbol) {
-      setListSymbols(listAllSymbol)
-      return
+      setListSymbols(listAllSymbol);
+      return;
     }
 
     const newListSymbols = listAllSymbol.filter((itemSymbol) => {
-      return itemSymbol.includes(symbol.toUpperCase())
+      return itemSymbol.includes(symbol.toUpperCase());
     })
 
-    setListSymbols(newListSymbols)
+    setListSymbols(newListSymbols);
   }
 
   return {

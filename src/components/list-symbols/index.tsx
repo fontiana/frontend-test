@@ -54,5 +54,5 @@ export function ListSymbols() {
         }
       </ul>
     </section>
-  )
+  );
 }

@@ -11,7 +11,7 @@ import { Button } from "../ui/button";
 import { CirclePlus, Save } from "lucide-react";
 import { useSymbolInfoContext } from "../../contexts/symbol-info-context";
 
-type SymbolInfo = {
+export type SymbolInfo = {
   symbol: string;
   lastPrice: string;
   bidPrice: string;
@@ -40,17 +40,16 @@ const tableColumns: ColumnDef<SymbolInfo>[] = [
     accessorKey: "priceChange",
     header: "Price Change"
   },
-]
+];
 
 export function TableData() {
-  const {symbolsData, handleCreatedLists, selectValue, handleSaveEdit} = useSymbolInfoContext()
+  const {symbolsData, handleCreatedLists, selectValue, handleSaveEdit} = useSymbolInfoContext();
 
   const table = useReactTable({
     data: symbolsData,
     columns: tableColumns,
     getCoreRowModel: getCoreRowModel()
   });
-  //console.log(symbolsData);
 
   return (
     <>
@@ -126,5 +125,5 @@ export function TableData() {
       </TableBody>
     </Table>
     </>
-  )
+  );
 }

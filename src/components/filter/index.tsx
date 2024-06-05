@@ -30,5 +30,5 @@ export function Filter() {
         </Select>
       </section>
     </div>
-  )
+  );
 }

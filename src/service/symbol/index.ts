@@ -1,4 +1,4 @@
-import { variables } from "../../constants/env-variables"
+import { variables } from "../../constants/env-variables";
 import { GetAllResponse } from "./types";
 
 export const symbolService = {
