@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { symbolService } from "../../service/symbol";
 
+let listAllSymbol: string[] = [];
+
 export function useListSymbols() {
-  const [listSimbols, setListSimbols] = useState<string[]>([]);
+  const [listSymbols, setListSymbols] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
@@ -11,7 +13,8 @@ export function useListSymbols() {
     symbolService.getAll()
       .then((res) => {
         const listSymbol = res.symbols.map((itemSymbol) => itemSymbol.symbol)
-        setListSimbols(listSymbol);
+        setListSymbols(listSymbol);
+        listAllSymbol = listSymbol;
         setIsLoading(false);
       })
       .catch((err) => {
@@ -20,9 +23,23 @@ export function useListSymbols() {
       })
   }, []);
 
+  function handleFilterSymbol(symbol: string) {
+    if(!symbol) {
+      setListSymbols(listAllSymbol)
+      return
+    }
+
+    const newListSymbols = listAllSymbol.filter((itemSymbol) => {
+      return itemSymbol.includes(symbol.toUpperCase())
+    })
+
+    setListSymbols(newListSymbols)
+  }
+
   return {
-    listSimbols,
+    listSymbols,
     isLoading,
-    error
+    error,
+    handleFilterSymbol
   }
 }
