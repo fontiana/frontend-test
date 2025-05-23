@@ -1,0 +1,40 @@
+.symbol-table-container {
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 98vh;
+  width: 250px;
+  gap: 10px;
+  flex: 1;
+}
+
+@media screen and (max-width: 900px) {
+  .symbol-table-container{
+      width: 98%;
+  }
+  div.table{
+    overflow-x: scroll;
+  }
+  
+}
+
+div.table {
+  width: 100%;
+}
+
+table {
+  width: 100%;
+  td {
+    padding: 5px 10px;
+    border: 1px solid #eee;
+    border-radius: 5px;
+  }
+  th {
+    background-color: #cccccc;
+    padding: 5px 10px;
+    border: 1px solid #eee;
+    border-radius: 5px;
+  }
+}

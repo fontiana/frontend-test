@@ -1,0 +1,15 @@
+.app-container{
+    display: flex;
+    width: 900px;
+    margin: 0 auto;
+    padding: 10px 0px;
+    gap: 10px;
+}
+
+@media screen and (max-width: 900px) {
+    .app-container{
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+    }  
+}

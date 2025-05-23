@@ -1,0 +1,54 @@
+.symbol-select-container {
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 98vh;
+  width: 170px;
+  gap: 10px;
+}
+
+@media screen and (max-width: 900px) {
+  .symbol-select-container{
+      width: 98%;
+      max-height: 40vh !important;
+  }
+  
+}
+
+.symbol-list {
+  flex: 1;
+  overflow-y: scroll;
+  
+  > div {
+    border: 1px solid #eee;
+    border-radius: 5px;
+    overflow: hidden;
+    > label {
+      width: 100%;
+      display: flex;
+      padding: 5px 10px;
+      gap: 10px;
+    }
+  }
+}
+.main-label {
+  background-color: #cccccc;
+  border-radius: 5px 5px 0px 0px;
+}
+
+.btn-add {
+    height: 40px;
+    background-color: rgb(62, 141, 231);
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    &:hover{
+        background-color: rgb(41, 106, 192);
+    }
+}
