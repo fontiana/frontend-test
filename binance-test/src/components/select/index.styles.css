@@ -1,0 +1,34 @@
+.select-wrapper {
+  display: flex;
+  flex-direction: column;
+  max-width: 280px;
+  width: 100%;
+  margin: 1rem 0;
+  font-family: Arial, sans-serif;
+}
+
+.select-label {
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #333;
+}
+
+.custom-select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  font-size: 1rem;
+  color: #333;
+  transition: border-color 0.2s ease;
+  appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="%23444" height="14" viewBox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+}
+
+.custom-select:focus {
+  border-color: #007bff;
+  outline: none;
+}
