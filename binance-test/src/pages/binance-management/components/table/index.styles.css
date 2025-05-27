@@ -1,0 +1,53 @@
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
+}
+
+.price-table thead {
+  background-color: #f5f5f5;
+}
+
+.price-table th,
+.price-table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.price-change {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.price-change.positive {
+  background-color: #e6f9f0;
+  color: #2ecc71;
+}
+
+.price-change.negative {
+  background-color: #fdecea;
+  color: #e74c3c;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .table-container {
+    padding: 12px;
+  }
+
+  .price-table th,
+  .price-table td {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+}

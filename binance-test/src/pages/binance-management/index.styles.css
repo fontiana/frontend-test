@@ -1,0 +1,35 @@
+.dashboard-container {
+  padding: 10px 50px 10px 300px;
+  height: 90vh;
+  max-width: 100%;
+  transition: padding-left 0.3s ease;
+}
+
+.dashboard-card {
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  padding: 2.7rem 16px 16px;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  padding-top: 2px;
+  gap: 10px;
+}
+
+/* Responsividade: tela menor que 768px (sidebar colapsado) */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding-left: 10px; /* reduz o padding lateral */
+    padding-right: 10px;
+  }
+  .dashboard-header {
+    padding-right: 10px;
+  }
+}
