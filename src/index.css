@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* Trading Dashboard - Light Mode (fallback) */
+        --background: 210 11% 96%;
+        --foreground: 210 6% 20%;
+
+        --card: 0 0% 100%;
+        --card-foreground: 210 6% 20%;
+
+        --popover: 0 0% 100%;
+        --popover-foreground: 210 6% 20%;
+
+        --primary: 200 100% 50%;
+        --primary-foreground: 0 0% 100%;
+
+        --secondary: 210 6% 93%;
+        --secondary-foreground: 210 6% 20%;
+
+        --muted: 210 6% 93%;
+        --muted-foreground: 210 6% 45%;
+
+        --accent: 200 100% 95%;
+        --accent-foreground: 200 100% 20%;
+
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+
+        --success: 142 71% 45%;
+        --success-foreground: 0 0% 100%;
+
+        --warning: 38 92% 50%;
+        --warning-foreground: 0 0% 100%;
+
+        --border: 210 6% 87%;
+        --input: 210 6% 87%;
+        --ring: 200 100% 50%;
+
+        --radius: 0.75rem;
+
+        /* Trading specific colors */
+        --trading-bg: 210 11% 96%;
+        --trading-surface: 0 0% 100%;
+        --trading-border: 210 6% 87%;
+        --trading-text: 210 6% 20%;
+        --trading-text-muted: 210 6% 45%;
+        --trading-positive: 142 71% 45%;
+        --trading-negative: 0 84% 60%;
+        --trading-neutral: 210 6% 60%;
+
+        /* Gradients */
+        --gradient-primary: linear-gradient(135deg, hsl(200 100% 50%), hsl(210 100% 60%));
+        --gradient-success: linear-gradient(135deg, hsl(142 71% 45%), hsl(142 71% 35%));
+        --gradient-danger: linear-gradient(135deg, hsl(0 84% 60%), hsl(0 84% 50%));
+
+        /* Shadows */
+        --shadow-trading: 0 4px 20px -4px hsl(210 6% 20% / 0.1);
+        --shadow-card: 0 2px 10px -2px hsl(210 6% 20% / 0.08);
+
+        /* Animations */
+        --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+        --sidebar-background: 0 0% 98%;
+
+        --sidebar-foreground: 240 5.3% 26.1%;
+
+        --sidebar-primary: 240 5.9% 10%;
+
+        --sidebar-primary-foreground: 0 0% 98%;
+
+        --sidebar-accent: 240 4.8% 95.9%;
+
+        --sidebar-accent-foreground: 240 5.9% 10%;
+
+        --sidebar-border: 220 13% 91%;
+
+        --sidebar-ring: 217.2 91.2% 59.8%;
+    }
+
+    .dark {
+        /* Trading Dashboard - Dark Mode (preferred) */
+        --background: 224 15% 8%;
+        --foreground: 210 6% 93%;
+
+        --card: 224 15% 10%;
+        --card-foreground: 210 6% 93%;
+
+        --popover: 224 15% 10%;
+        --popover-foreground: 210 6% 93%;
+
+        --primary: 200 100% 60%;
+        --primary-foreground: 224 15% 8%;
+
+        --secondary: 224 15% 15%;
+        --secondary-foreground: 210 6% 93%;
+
+        --muted: 224 15% 15%;
+        --muted-foreground: 210 6% 60%;
+
+        --accent: 200 100% 95%;
+        --accent-foreground: 200 100% 20%;
+
+        --destructive: 0 84% 65%;
+        --destructive-foreground: 0 0% 100%;
+
+        --success: 142 71% 50%;
+        --success-foreground: 0 0% 100%;
+
+        --warning: 38 92% 55%;
+        --warning-foreground: 0 0% 100%;
+
+        --border: 224 15% 20%;
+        --input: 224 15% 20%;
+        --ring: 200 100% 60%;
+
+        /* Trading specific colors - Dark */
+        --trading-bg: 224 15% 8%;
+        --trading-surface: 224 15% 10%;
+        --trading-border: 224 15% 20%;
+        --trading-text: 210 6% 93%;
+        --trading-text-muted: 210 6% 60%;
+        --trading-positive: 142 71% 50%;
+        --trading-negative: 0 84% 65%;
+        --trading-neutral: 210 6% 60%;
+
+        /* Gradients - Dark */
+        --gradient-primary: linear-gradient(135deg, hsl(200 100% 60%), hsl(210 100% 70%));
+        --gradient-success: linear-gradient(135deg, hsl(142 71% 50%), hsl(142 71% 40%));
+        --gradient-danger: linear-gradient(135deg, hsl(0 84% 65%), hsl(0 84% 55%));
+
+        /* Shadows - Dark */
+        --shadow-trading: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
+        --shadow-card: 0 2px 10px -2px hsl(0 0% 0% / 0.2);
+
+        --sidebar-background: 240 5.9% 10%;
+        --sidebar-foreground: 240 4.8% 95.9%;
+        --sidebar-primary: 224.3 76.3% 48%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 240 3.7% 15.9%;
+        --sidebar-accent-foreground: 240 4.8% 95.9%;
+        --sidebar-border: 240 3.7% 15.9%;
+        --sidebar-ring: 217.2 91.2% 59.8%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
